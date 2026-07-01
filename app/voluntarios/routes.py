@@ -5,7 +5,7 @@ from flask import request, jsonify, current_app
 from flask_login import login_required
 from app.voluntarios import voluntarios_bp
 from app import db
-from app.modulo.models import Voluntario, CondicionEnum, DisponibilidadEnum
+from app.modulo.models import Voluntario, AsignacionVoluntario, CondicionEnum, DisponibilidadEnum
 from sqlalchemy import and_, or_
 import json
 
@@ -176,7 +176,7 @@ def get_voluntario(voluntario_id):
             'fecha_inicio': asig.fecha_inicio.isoformat() if asig.fecha_inicio else None,
             'fecha_fin': asig.fecha_fin.isoformat() if asig.fecha_fin else None,
             'estado': asig.estado
-        } for asig in voluntario.asignaciones.order_by('fecha_asignacion desc').limit(10)]
+        } for asig in voluntario.asignaciones.order_by(AsignacionVoluntario.fecha_asignacion.desc()).limit(10)]
         
         data = voluntario.to_dict()
         data['asignaciones_recientes'] = asignaciones

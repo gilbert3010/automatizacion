@@ -162,7 +162,8 @@ def get_solicitud(solicitud_id):
         data['asignaciones'] = [asig.to_dict() for asig in solicitud.asignaciones.all()]
         
         # Agregar reportes
-        data['reportes'] = [rep.to_dict() for rep in solicitud.reportes.order_by('fecha_reporte desc').all()]
+        from app.modulo.models import Reporte
+        data['reportes'] = [rep.to_dict() for rep in solicitud.reportes.order_by(Reporte.fecha_reporte.desc()).all()]
         
         return jsonify({
             'status': 'success',
